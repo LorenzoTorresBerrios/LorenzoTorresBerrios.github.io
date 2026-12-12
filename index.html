@@ -73,10 +73,16 @@
   }
   .intro .sub, .intro .course { max-width: 70ch; }
 
-  footer { background: var(--deep); color: #c9d8ce; font-size: 15px; margin-top: 0; }
-  footer .wrap { max-width: var(--maxw); margin: 0 auto; padding: 28px var(--pad) 40px; }
-  footer p { margin: 0 0 6px; }
+  footer { background: var(--deep); color: #c9d8ce; font-size: 15px; line-height: 1.55; border-top: 3px solid var(--gold); }
+  footer .wrap { max-width: var(--maxw); margin: 0 auto; padding: 40px var(--pad) 36px; }
+  .foot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 24px 40px; }
+  footer h4 { margin: 0 0 8px; font-family: "Source Serif 4", Georgia, serif; font-size: 16px; font-weight: 600; color: #fff; }
+  footer p { margin: 0 0 8px; }
   footer a { color: #fff; }
+  .foot-meta { color: #9fb8a8; font-size: 14px; }
+  .foot-ai { margin: 28px 0 0; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.16); font-size: 14px; color: #b9cbbf; }
+  .foot-ai strong { color: #fff; font-weight: 600; }
+  main section:last-of-type { border-bottom: 0; padding-bottom: 56px; }
 
   @media (min-width: 1600px) { :root { --maxw: 1320px; --pad: 32px; } body { font-size: 18px; } .topbar nav a { font-size: 16px; padding: 8px 12px; } .brand { font-size: 20px; } }
   @media (min-width: 2200px) { :root { --maxw: 1440px; --pad: 40px; } body { font-size: 19px; } .fields { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
@@ -133,6 +139,15 @@
     .project h3 { font-size: 19px; }
     .cols-2 .box { padding: 14px; }
   }
+  @media (max-width: 760px) {
+    footer .wrap { padding: 28px var(--pad) 84px; }
+    .foot-grid { gap: 20px; }
+    footer h4 { font-size: 15px; margin-bottom: 4px; }
+    footer p, .foot-ai { font-size: 14px; }
+    .foot-ai { margin-top: 20px; padding-top: 14px; }
+    .label { font-size: 13px; }
+    .table-scroll td a { display: inline-block; padding: 4px 0; }
+  }
   @media print { .topbar { position: static; } th, footer, .topbar { background: #fff !important; color: #000 !important; } }
 </style>
 </head>
@@ -182,10 +197,10 @@
   <div class="table-scroll" style="margin-bottom:22px">
   <table>
     <tr><th>Topic</th><th>When</th><th>What changed in my understanding</th><th>Evidence</th></tr>
-    <tr><td>Python Performance</td><td>Oct 2026</td><td>I learned that Numpy was slower than pure Python for a single element but about 6,243 times faster for 256 x 256 matrices, and also the data type mattered as much as the matrices size (int64 was 128 times slower than float64).</td><td><a href="https://youtu.be/VfZ21Z7h0QU">https://youtu.be/VfZ21Z7h0QU</a> · <a href="https://drive.google.com/file/d/1B7Rkf9QQ5pV5Yt9SXqcswS_Q6MdlL1Y1/view?usp=share_link">Notebook (PDF)</a></td></tr>
-    <tr><td>Uninformed and informed search</td><td>Nov 2026</td><td>I learned that formulating the problem mattered as much as the algorithm turning an infinite plane into a 35-state visibility graph made path planning solvable, and A* and UCS found the optimal path, while BFS and DFS were faster but not optimal</td><td><a href="https://youtu.be/yqT0YRfY1zM">https://youtu.be/yqT0YRfY1zM</a> · <a href="https://drive.google.com/file/d/1WNCvUx3yTNTkCQcHnLyzZ9Md9Dua2vB8/view?usp=share_link">Notebook (PDF)</a></td></tr>
-    <tr><td>Local search (Chapter 4)</td><td>Nov 2026</td><td>I learned that local search trades guarantees for memory: steepest-ascent hill climbing solved only 14% of 8-Queens boards because it got stuck on plateaus and local maxima, while random restarts raised that to 95% at the cost of more evaluations.</td><td>Video: <a href="https://www.youtube.com/watch?v=0MUia_wB-YM">https://www.youtube.com/watch?v=0MUia_wB-YM</a> · <a href="https://drive.google.com/file/d/19oadZeXunCxG6UZaOpw5ppkXzVUR1mwR/view?usp=share_link">Notebook (PDF)</a></td></tr>
-    <tr><td>Adversarial search under hidden information (Chapter 5)</td><td>Nov 2026</td><td>I learned that when an agent can&#x27;t see the full state, it can still decide well by sampling possible worlds: our Monte Carlo Briscas agent won 91% of games against a random player, and raising its simulations from 8 to 32 raised its win rate against a heuristic player from 56% to 71%.</td><td>Video: <a href="https://youtu.be/vgwXkbz9WXo">https://youtu.be/vgwXkbz9WXo</a> · <a href="https://drive.google.com/file/d/1lkEYX3CV9iBhpu3sM9jaG9pJm2dAF0_c/view?usp=share_link">Notebook (PDF)</a></td></tr>
+    <tr><td>Python Performance</td><td>Oct 2026</td><td>I learned that Numpy was slower than pure Python for a single element but about 6,243 times faster for 256 x 256 matrices, and also the data type mattered as much as the matrices size (int64 was 128 times slower than float64).</td><td><a href="https://youtu.be/VfZ21Z7h0QU">Video</a> · <a href="https://drive.google.com/file/d/1B7Rkf9QQ5pV5Yt9SXqcswS_Q6MdlL1Y1/view?usp=share_link">Notebook (PDF)</a></td></tr>
+    <tr><td>Uninformed and informed search</td><td>Nov 2026</td><td>I learned that formulating the problem mattered as much as the algorithm turning an infinite plane into a 35-state visibility graph made path planning solvable, and A* and UCS found the optimal path, while BFS and DFS were faster but not optimal</td><td><a href="https://youtu.be/yqT0YRfY1zM">Video</a> · <a href="https://drive.google.com/file/d/1WNCvUx3yTNTkCQcHnLyzZ9Md9Dua2vB8/view?usp=share_link">Notebook (PDF)</a></td></tr>
+    <tr><td>Local search (Chapter 4)</td><td>Nov 2026</td><td>I learned that local search trades guarantees for memory: steepest-ascent hill climbing solved only 14% of 8-Queens boards because it got stuck on plateaus and local maxima, while random restarts raised that to 95% at the cost of more evaluations.</td><td><a href="https://www.youtube.com/watch?v=0MUia_wB-YM">Video</a> · <a href="https://drive.google.com/file/d/19oadZeXunCxG6UZaOpw5ppkXzVUR1mwR/view?usp=share_link">Notebook (PDF)</a></td></tr>
+    <tr><td>Adversarial search under hidden information (Chapter 5)</td><td>Nov 2026</td><td>I learned that when an agent can&#x27;t see the full state, it can still decide well by sampling possible worlds: our Monte Carlo Briscas agent won 91% of games against a random player, and raising its simulations from 8 to 32 raised its win rate against a heuristic player from 56% to 71%.</td><td><a href="https://youtu.be/vgwXkbz9WXo">Video</a> · <a href="https://drive.google.com/file/d/1lkEYX3CV9iBhpu3sM9jaG9pJm2dAF0_c/view?usp=share_link">Notebook (PDF)</a></td></tr>
   </table>
   </div>
   <div class="cols-2">
@@ -377,9 +392,26 @@
 
 <footer>
   <div class="wrap">
-    <p>ICOM5015 Artificial Intelligence · University of Puerto Rico, Mayagüez · December 11, 2026</p>
-    <p>Graded evidence (project notebooks and reports) is kept in a private Google Drive folder shared only with the instructor.</p>
-    <p>Sources: Russell and Norvig, <em>Artificial Intelligence: A Modern Approach</em>; the aima-python repository; and the references listed in each project notebook and essay · Collaborators: Armando J Moreno Perez, Fabian S Rodriguez Ortega and Mitchell Romero Alvarez (group projects) · Gen AI used for this portfolio: Claude (Anthropic), December 2026: helped structure the portfolio, build the website template and draft text from my project files. I checked every number against my notebooks and reports and revised the wording.</p>
+    <div class="foot-grid">
+      <div>
+        <h4>Portfolio</h4>
+        <p>Lorenzo Torres Berrios<br>ICOM5015 Artificial Intelligence<br>University of Puerto Rico, Mayagüez</p>
+        <p class="foot-meta">Last updated December 11, 2026</p>
+      </div>
+      <div>
+        <h4>Evidence</h4>
+        <p>Graded evidence (project notebooks, reports and essays) is kept in a private Google Drive folder shared only with the instructor.</p>
+      </div>
+      <div>
+        <h4>Collaborators</h4>
+        <p>Group A: Armando J Moreno Perez, Fabian S Rodriguez Ortega and Mitchell Romero Alvarez</p>
+      </div>
+      <div>
+        <h4>Sources</h4>
+        <p>Russell and Norvig, <em>Artificial Intelligence: A Modern Approach</em>; the aima-python repository; and the references listed in each project notebook and essay.</p>
+      </div>
+    </div>
+    <p class="foot-ai"><strong>Gen AI disclosure:</strong> Claude (Anthropic), December 2026, helped structure the portfolio, build the website template and draft text from my project files. I checked every number against my notebooks and reports and revised the wording.</p>
   </div>
 </footer>
 
