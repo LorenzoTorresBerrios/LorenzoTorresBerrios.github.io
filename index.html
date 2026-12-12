@@ -6,392 +6,415 @@
 <title>Lorenzo Torres Berrios · AI Learning Portfolio</title>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <style>
-  :root { --ink: #222; --muted: #5a5a5a; --rule: #cfcfcf; --accent: #1d4d36; }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { margin: 0; background: #fff; color: var(--ink); font: 17px/1.6 "Source Sans 3", Arial, sans-serif; }
-  .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
-  a { color: var(--accent); }
-  h1, h2, h3 { font-family: "Source Serif 4", Georgia, serif; font-weight: 600; line-height: 1.25; }
-  h1 { font-size: 40px; margin: 0 0 6px; }
-  h2 { font-size: 28px; margin: 0 0 6px; }
-  h3 { font-size: 20px; margin: 28px 0 10px; }
+  :root { --maxw: 1120px; --pad: 24px; --ink: #1c1f1d; --muted: #59605c; --rule: #d9ddda; --deep: #17392b; --deep-2: #21503c; --tint: #eaf2ed; --tint-2: #f4f8f5; --gold: #c9a34a; }
+  * { box-sizing: border-box; min-width: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+  body { margin: 0; background: #fff; color: var(--ink); font: 17px/1.65 "Source Sans 3", Arial, sans-serif; }
+  a { color: var(--deep-2); text-underline-offset: 2px; }
+  h1, h2, h3 { font-family: "Source Serif 4", Georgia, serif; font-weight: 600; line-height: 1.2; }
   p { margin: 0 0 12px; }
   .muted { color: var(--muted); }
   .small { font-size: 15px; }
 
-  header.site { border-bottom: 1px solid var(--rule); padding: 40px 0 20px; }
-  header.site .sub { color: var(--muted); margin: 0 0 18px; }
-  nav a { margin-right: 18px; text-decoration: none; font-size: 16px; }
-  nav a:hover { text-decoration: underline; }
+  .topbar { position: sticky; top: 0; z-index: 10; background: var(--deep); border-bottom: 3px solid var(--gold); }
+  .bar { max-width: var(--maxw); margin: 0 auto; padding: 10px var(--pad); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 24px; }
+  .brand { color: #fff; text-decoration: none; font-family: "Source Serif 4", Georgia, serif; font-weight: 600; font-size: 18px; line-height: 1.2; }
+  .brand span { display: block; font-family: "Source Sans 3", Arial, sans-serif; font-weight: 400; font-size: 13px; color: #b9cbbf; }
+  .topbar nav { display: flex; flex-wrap: wrap; gap: 2px 4px; }
+  .topbar nav a { color: #e8efe9; text-decoration: none; font-size: 15px; padding: 6px 9px; border-bottom: 2px solid transparent; }
+  .topbar nav a:hover { color: #fff; border-bottom-color: var(--gold); background: rgba(255,255,255,.06); }
 
-  section { padding: 44px 0; border-bottom: 1px solid var(--rule); }
-  section .intro { color: var(--muted); margin-bottom: 22px; }
+  .intro { background: var(--tint); border-bottom: 1px solid #cfdcd3; }
+  .intro .inner { max-width: var(--maxw); margin: 0 auto; padding: clamp(28px, 4vw, 64px) var(--pad) clamp(24px, 3vw, 48px); }
+  .intro h1 { font-size: clamp(30px, 3.6vw, 56px); margin: 0 0 10px; color: var(--deep); }
+  .intro .sub { font-size: 18px; color: var(--ink); margin: 0 0 4px; }
+  .intro .course { color: var(--muted); margin: 0; }
+  .intro .course::before { content: ""; display: block; width: 48px; height: 3px; background: var(--gold); margin: 14px 0 12px; }
 
-  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 20px; }
-  .cols-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 20px; }
-  .box { border: 1px solid var(--rule); padding: 18px 20px; }
-  .box h3 { margin-top: 0; }
-  .tag { font-size: 14px; color: var(--muted); margin-bottom: 4px; }
+  .layout { max-width: var(--maxw); margin: 0 auto; }
+  main { padding: 24px var(--pad) 0; }
+
+  section { padding: 40px 0 44px; border-bottom: 1px solid var(--rule); }
+  section > h2 { font-size: clamp(24px, 2.2vw, 36px); margin: 0 0 6px; color: var(--deep); }
+  .group { font-family: "Source Serif 4", Georgia, serif; font-size: 15px; font-weight: 600; color: var(--deep-2); margin: 48px 0 0; padding-bottom: 8px; border-bottom: 3px solid var(--deep); }
+  main > .group:first-child { margin-top: 16px; }
+  .label { display: inline-block; font-size: 14px; font-weight: 600; background: var(--tint); color: var(--deep); padding: 3px 10px; border-left: 3px solid var(--deep-2); margin: 0 0 8px; }
+
+  .project { margin: 14px 0 20px; }
+  .project h3 { font-size: clamp(19px, 1.6vw, 26px); margin: 0 0 6px; }
+  .byline { color: var(--muted); font-size: 15px; margin: 0 0 12px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+  .actions a { display: inline-block; padding: 7px 14px; background: var(--deep-2); border: 1px solid var(--deep-2); color: #fff; text-decoration: none; font-size: 15px; font-weight: 600; }
+  .actions a:hover { background: var(--deep); }
+
+  .cols-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px; }
+  .box { border: 1px solid #cfdcd3; padding: 20px 22px; background: #fff; }
+  .box p:last-child { margin-bottom: 0; }
+  .cols-2 .box:first-child { background: #faf6ec; border-color: #e6d9b6; }
+  .cols-2 .box:last-child { background: var(--tint); border-color: #c4d8ca; }
 
   dl { margin: 0; }
-  dt { font-weight: 600; }
-  dd { margin: 0 0 12px; }
-  .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 0 28px; }
-  .links a { margin-right: 16px; }
+  dt { font-weight: 600; margin-bottom: 2px; }
+  dd { margin: 0 0 16px; color: #2e332f; }
+  .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 0 32px; }
+  .fields > div { padding-top: 12px; border-top: 2px solid var(--tint); }
 
   table { width: 100%; border-collapse: collapse; font-size: 15px; }
-  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--rule); }
-  th { border-bottom: 2px solid var(--ink); font-weight: 600; }
-  .table-scroll { overflow-x: auto; }
+  th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--rule); }
+  th { background: var(--deep); color: #fff; font-weight: 600; }
+  tr:nth-child(even) td { background: var(--tint-2); }
+  .table-scroll { overflow-x: auto; border: 1px solid #cfdcd3; }
+  .note { margin-top: 14px; }
+  #outlook > p { max-width: 90ch; }
+  @media (min-width: 1100px) {
+    #about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 0 56px; align-items: start; }
+    #about > h2 { grid-column: 1 / -1; margin-bottom: 14px; }
+    #about > p { font-size: 1.12em; line-height: 1.6; color: var(--deep); border-left: 3px solid var(--gold); padding-left: 18px; }
+  }
+  .intro .sub, .intro .course { max-width: 70ch; }
 
-  blockquote { margin: 16px 0 0; padding: 0 0 0 16px; border-left: 3px solid var(--accent); }
-  footer { padding: 28px 0 48px; color: var(--muted); font-size: 15px; }
+  footer { background: var(--deep); color: #c9d8ce; font-size: 15px; margin-top: 0; }
+  footer .wrap { max-width: var(--maxw); margin: 0 auto; padding: 28px var(--pad) 40px; }
   footer p { margin: 0 0 6px; }
+  footer a { color: #fff; }
 
-  @media (max-width: 600px) { h1 { font-size: 32px; } h2 { font-size: 24px; } body { font-size: 16px; } }
+  @media (min-width: 1600px) { :root { --maxw: 1320px; --pad: 32px; } body { font-size: 18px; } .topbar nav a { font-size: 16px; padding: 8px 12px; } .brand { font-size: 20px; } }
+  @media (min-width: 2200px) { :root { --maxw: 1440px; --pad: 40px; } body { font-size: 19px; } .fields { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 1080px) {
+    .bar { flex-wrap: wrap; }
+    .topbar nav { flex-wrap: nowrap; overflow-x: auto; width: 100%; margin: 0 -9px; scrollbar-width: none; }
+    .topbar nav::-webkit-scrollbar { display: none; }
+    .topbar nav a { white-space: nowrap; flex: none; }
+    html { scroll-padding-top: 110px; }
+  }
+  @media (max-width: 760px) { :root { --pad: 16px; } }
+  @media (max-width: 380px) { :root { --pad: 12px; } .box { padding: 16px; } .actions a { padding: 7px 12px; } }
+  @media (max-width: 760px) {
+    html { scroll-padding-top: 110px; }
+    .bar { padding: 8px 16px; }
+    .topbar nav { flex-wrap: nowrap; overflow-x: auto; width: 100%; margin: 0 -9px; }
+    .topbar nav a { white-space: nowrap; flex: none; }
+    .intro .inner { padding: 28px 16px 24px; }
+    .intro h1 { font-size: 32px; }
+    main { padding: 8px 16px 0; }
+    footer .wrap { padding: 24px 16px 32px; }
+  }
+  @media (max-width: 600px) { section > h2 { font-size: 25px; } body { font-size: 16px; } }
+  @media (max-width: 600px) {
+    .table-scroll { border: 0; }
+    .table-scroll table, .table-scroll tbody, .table-scroll tr, .table-scroll td { display: block; width: 100%; }
+    .table-scroll tr:first-child { display: none; }
+    .table-scroll tr { border: 1px solid #cfdcd3; margin-bottom: 12px; padding: 8px 0; }
+    .table-scroll td { border: 0; padding: 4px 12px; }
+    .table-scroll td::before { content: attr(data-l); display: block; font-size: 13px; font-weight: 600; color: var(--deep-2); }
+    tr:nth-child(even) td { background: none; }
+  }
+
+  .topbar nav a.active { color: #fff; border-bottom-color: var(--gold); }
+  .totop { position: fixed; right: 16px; bottom: 16px; z-index: 20; width: 46px; height: 46px; display: flex; align-items: center; justify-content: center; background: var(--deep); color: #fff; border: 2px solid var(--gold); text-decoration: none; font-size: 20px; opacity: 0; pointer-events: none; transition: opacity .2s; }
+  .totop.show { opacity: 1; pointer-events: auto; }
+  @media (max-width: 760px) {
+    html { scroll-padding-top: 92px; }
+    .bar { padding: 6px 16px 2px; gap: 2px; }
+    .brand { font-size: 16px; }
+    .brand span { display: none; }
+    .topbar nav { -webkit-mask-image: linear-gradient(to right, #000 85%, transparent); mask-image: linear-gradient(to right, #000 85%, transparent); padding-right: 24px; }
+    .topbar nav a { font-size: 14px; padding: 8px 9px; }
+    body { line-height: 1.6; }
+    .intro h1 { font-size: 30px; }
+    .intro .sub { font-size: 16px; }
+    section { padding: 28px 0 32px; }
+    .group { margin-top: 32px; }
+    .box { padding: 4px 14px 2px; }
+    .fields > div { padding-top: 12px; }
+    dd { font-size: 15.5px; margin-bottom: 12px; }
+    .byline { font-size: 14px; }
+    .actions a { flex: 1 1 auto; text-align: center; padding: 10px 12px; }
+    .project h3 { font-size: 19px; }
+    .cols-2 .box { padding: 14px; }
+  }
+  @media print { .topbar { position: static; } th, footer, .topbar { background: #fff !important; color: #000 !important; } }
 </style>
 </head>
 <body>
 
-<header class="site">
-  <div class="wrap">
-    <h1>Lorenzo Torres Berrios</h1>
-    <p class="sub">[Program] · University of Puerto Rico, Mayagüez · AI Learning Portfolio, ICOM5015 Artificial Intelligence</p>
-    <nav>
+<header class="topbar">
+  <div class="bar">
+    <a class="brand" href="#top">Lorenzo Torres Berrios<span>AI Learning Portfolio · ICOM5015</span></a>
+    <nav aria-label="Sections">
       <a href="#about">About</a>
-      <a href="#evidence">Evidence</a>
-      <a href="#journey">Journey</a>
-      <a href="#projects">Projects</a>
-      <a href="#communication">Communication</a>
+      <a href="#growth">Journey</a>
+      <a href="#co1">AI Techniques</a>
+      <a href="#co2">Design</a>
+      <a href="#co3">Literature</a>
+      <a href="#co4">Communication</a>
       <a href="#genai">Gen AI</a>
-      <a href="#lessons">Lessons</a>
+      <a href="#lessons">Reflection</a>
       <a href="#outlook">Outlook</a>
       <a href="#abet">ABET</a>
     </nav>
   </div>
 </header>
 
-<main class="wrap">
+<div class="intro" id="top">
+  <div class="inner">
+    <h1>Lorenzo Torres Berrios</h1>
+    <p class="sub">Computer Engineering · Class of 2027 · University of Puerto Rico, Mayagüez</p>
+    <p class="course">AI Learning Portfolio · ICOM5015 Artificial Intelligence</p>
+  </div>
+</div>
 
-<!-- 1. ABOUT ME -->
+<div class="layout">
+<main>
+
+<p class="group">Overview</p>
 <section id="about">
-  <h2>1. About Me</h2>
-  <div class="cols-2">
-    <div>
-      <p>[2–3 sentences: your background, interests and why you study AI.]</p>
-      <dl>
-        <dt>What I expected to learn</dt><dd>[Your expectations at the start of the semester.]</dd>
-        <dt>Most relevant competencies for me</dt><dd>[Which outcomes matter for your goals, and why.]</dd>
-        <dt>How this portfolio shows them</dt><dd>[Point to the artifacts that prove it.]</dd>
-        <dt>Audience</dt><dd>[Recruiters, graduate programs, research supervisors.]</dd>
-      </dl>
-    </div>
-    <div class="box">
-      <h3>Course outcomes covered</h3>
-      <table>
-        <tr><th>Course outcome</th><th>ABET</th></tr>
-        <tr><td>CO1 · AI techniques</td><td>SO1</td></tr>
-        <tr><td>CO2 · AI application design</td><td>SO2</td></tr>
-        <tr><td>CO3 · AI literature</td><td>SO7</td></tr>
-        <tr><td>CO4 · Technical paper and demonstration</td><td>SO3</td></tr>
-      </table>
-      <p class="small muted" style="margin-top:12px">Contact: [only what you want public]</p>
-    </div>
-  </div>
-</section>
-
-<!-- EVIDENCE AT A GLANCE -->
-<section id="evidence">
-  <h2>Selected Evidence</h2>
-  <p class="intro">Four to six artifacts covering all four course outcomes, including at least one revision or instructive failure.</p>
-  <div class="table-scroll">
-  <table>
-    <tr><th>Artifact (date, version)</th><th>Type</th><th>CO1</th><th>CO2</th><th>CO3</th><th>CO4</th><th>Revision / failure</th><th>Solo / team</th></tr>
-    <tr><td>1. [Artifact]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td></tr>
-    <tr><td>2. [Artifact]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td></tr>
-    <tr><td>3. [Artifact]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td></tr>
-    <tr><td>4. [Artifact]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td></tr>
-    <tr><td>5. [Artifact]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td></tr>
-    <tr><td>6. [Artifact]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td></tr>
-  </table>
-  </div>
-</section>
-
-<!-- 2. LEARNING JOURNEY -->
-<section id="journey">
-  <h2>2. My Learning Journey</h2>
-  <p class="intro">One turning point per course topic, with a link to the evidence.</p>
-  <div class="table-scroll">
-  <table>
-    <tr><th>Topic</th><th>When</th><th>Turning point</th><th>Evidence</th></tr>
-    <tr><td>Intelligent agents</td><td>[Month]</td><td>[What clicked or changed]</td><td><a href="#">[Link]</a></td></tr>
-    <tr><td>Search</td><td>[Month]</td><td>[ ]</td><td><a href="#">[Link]</a></td></tr>
-    <tr><td>Constraint satisfaction</td><td>[Month]</td><td>[ ]</td><td><a href="#">[Link]</a></td></tr>
-    <tr><td>Logic and inference</td><td>[Month]</td><td>[ ]</td><td><a href="#">[Link]</a></td></tr>
-    <tr><td>Uncertainty</td><td>[Month]</td><td>[ ]</td><td><a href="#">[Link]</a></td></tr>
-    <tr><td>Learning</td><td>[Month]</td><td>[ ]</td><td><a href="#">[Link]</a></td></tr>
-    <tr><td>Responsible AI</td><td>[Month]</td><td>[ ]</td><td><a href="#">[Link]</a></td></tr>
-  </table>
-  </div>
-
-  <h3>Misconception: then and now</h3>
-  <div class="cols-2">
-    <div class="box"><p><strong>What I used to think.</strong> [An early misconception, in your own words.]</p></div>
-    <div class="box"><p><strong>What I understand now.</strong> [Your corrected explanation, and the result or feedback that changed your mind, with a link.]</p></div>
-  </div>
-
-  <h3>How my abilities as an AI learner evolved</h3>
-  <dl class="fields">
-    <div><dt>Telling AI approaches apart</dt><dd>[Before → now, with an example.]</dd></div>
-    <div><dt>Evaluating evidence</dt><dd>[Before → now, with an example.]</dd></div>
-    <div><dt>Solving problems</dt><dd>[Before → now, with an example.]</dd></div>
-    <div><dt>Communicating technical ideas</dt><dd>[Before → now, with an example.]</dd></div>
+  <h2>About Me</h2>
+  <p>I&#x27;m interested in cloud computing apps, and embedded and IOT systems. I chose to take ICOM 5015 - Artificial Intelligence course due to the current demand for it, and the importance it will have in the future. In the future, all humans should know at least the basic concepts of how AI systems work.</p>
+  <dl>
+    <dt>What I expected to learn</dt><dd>My expectation for this course was to learn more in depth information of how LLM and AI systems work. How is data processed, and then turned into an output us humans can understand. Having a clear overview of the full cycle LLMs work on, from tokens to output results.</dd>
+    <dt>Competencies most relevant to my future</dt><dd>In the future I wish to work in cloud computing apps, or IOT/embedded systems, so the competencies most relevant to me are designing agents that make decisions under limited information and hardware constraints, and choosing and measuring algorithms by their cost in time and memory to facilitate scaling. Programming assignments like the Monte Carlo agent for Briscas, A* in the AI Techniques section, and Python vs. Numpy performance comparison can be applied to my goals.</dd>
   </dl>
 </section>
 
-<!-- 3. PROJECTS -->
-<section id="projects">
-  <h2>3. Selected Technical Projects</h2>
-  <p class="intro">What I built, why I chose each method, and how I checked the results.</p>
-  <div class="cols">
-    <div class="box">
-      <div class="tag">CO1 → SO1 · Search</div>
-      <h3>[Project title]</h3>
-      <dl>
-        <dt>Problem</dt><dd>[What you solved.]</dd>
-        <dt>Approach</dt><dd>[Methods compared and why you chose yours.]</dd>
-        <dt>Challenge</dt><dd>[The hardest technical or intellectual obstacle.]</dd>
-        <dt>Result</dt><dd>[Key metric or test result.]</dd>
-        <dt>Learned / would do differently</dt><dd>[ ]</dd>
-      </dl>
-      <p class="small muted">Role: [solo or your exact part] · Team: [names] · [Date, version] · Gen AI: [used for … / none]</p>
-      <p class="links small"><a href="#">Code</a><a href="#">Report</a><a href="#">How to reproduce</a><a href="#card-a">Full card</a></p>
-    </div>
-    <div class="box">
-      <div class="tag">CO2 → SO2 · Agent design</div>
-      <h3>[Design project title]</h3>
-      <dl>
-        <dt>Problem</dt><dd>[What you solved.]</dd>
-        <dt>Approach</dt><dd>[Methods compared and why you chose yours.]</dd>
-        <dt>Challenge</dt><dd>[The hardest technical or intellectual obstacle.]</dd>
-        <dt>Result</dt><dd>[Key metric or test result.]</dd>
-        <dt>Learned / would do differently</dt><dd>[ ]</dd>
-      </dl>
-      <p class="small muted">Role: [ ] · Team: [ ] · [Date, version] · Gen AI: [ ]</p>
-      <p class="links small"><a href="#">Code</a><a href="#">Report</a><a href="#">Demo</a><a href="#card-b">Full card</a></p>
-    </div>
-    <div class="box">
-      <div class="tag">CO1 → SO1 · [CSP / learning]</div>
-      <h3>[Third project title]</h3>
-      <dl>
-        <dt>Problem</dt><dd>[What you solved.]</dd>
-        <dt>Approach</dt><dd>[Methods compared and why you chose yours.]</dd>
-        <dt>Challenge</dt><dd>[The hardest technical or intellectual obstacle.]</dd>
-        <dt>Result</dt><dd>[Key metric or test result.]</dd>
-        <dt>Learned / would do differently</dt><dd>[ ]</dd>
-      </dl>
-      <p class="small muted">Role: [ ] · Team: [ ] · [Date, version] · Gen AI: [ ]</p>
-      <p class="links small"><a href="#">Code</a><a href="#">Report</a><a href="#">How to reproduce</a></p>
-    </div>
+<section id="growth">
+  <h2>My Learning Journey</h2>
+  <div class="table-scroll" style="margin-bottom:22px">
+  <table>
+    <tr><th>Topic</th><th>When</th><th>What changed in my understanding</th><th>Evidence</th></tr>
+    <tr><td>Python Performance</td><td>Oct 2026</td><td>I learned that Numpy was slower than pure Python for a single element but about 6,243 times faster for 256 x 256 matrices, and also the data type mattered as much as the matrices size (int64 was 128 times slower than float64).</td><td><a href="https://youtu.be/VfZ21Z7h0QU">https://youtu.be/VfZ21Z7h0QU</a> · <a href="https://drive.google.com/file/d/1B7Rkf9QQ5pV5Yt9SXqcswS_Q6MdlL1Y1/view?usp=share_link">Notebook (PDF)</a></td></tr>
+    <tr><td>Uninformed and informed search</td><td>Nov 2026</td><td>I learned that formulating the problem mattered as much as the algorithm turning an infinite plane into a 35-state visibility graph made path planning solvable, and A* and UCS found the optimal path, while BFS and DFS were faster but not optimal</td><td><a href="https://youtu.be/yqT0YRfY1zM">https://youtu.be/yqT0YRfY1zM</a> · <a href="https://drive.google.com/file/d/1WNCvUx3yTNTkCQcHnLyzZ9Md9Dua2vB8/view?usp=share_link">Notebook (PDF)</a></td></tr>
+    <tr><td>Local search (Chapter 4)</td><td>Nov 2026</td><td>I learned that local search trades guarantees for memory: steepest-ascent hill climbing solved only 14% of 8-Queens boards because it got stuck on plateaus and local maxima, while random restarts raised that to 95% at the cost of more evaluations.</td><td>Video: <a href="https://www.youtube.com/watch?v=0MUia_wB-YM">https://www.youtube.com/watch?v=0MUia_wB-YM</a> · <a href="https://drive.google.com/file/d/19oadZeXunCxG6UZaOpw5ppkXzVUR1mwR/view?usp=share_link">Notebook (PDF)</a></td></tr>
+    <tr><td>Adversarial search under hidden information (Chapter 5)</td><td>Nov 2026</td><td>I learned that when an agent can&#x27;t see the full state, it can still decide well by sampling possible worlds: our Monte Carlo Briscas agent won 91% of games against a random player, and raising its simulations from 8 to 32 raised its win rate against a heuristic player from 56% to 71%.</td><td>Video: <a href="https://youtu.be/vgwXkbz9WXo">https://youtu.be/vgwXkbz9WXo</a> · <a href="https://drive.google.com/file/d/1lkEYX3CV9iBhpu3sM9jaG9pJm2dAF0_c/view?usp=share_link">Notebook (PDF)</a></td></tr>
+  </table>
   </div>
-
-  <h3 id="card-a">Artifact card: [Project title] (CO1 → SO1, problem solving)</h3>
-  <p class="small muted">Date and version: [ ] · Activity: [ ] · My role / team: [ ] · Evidence: <a href="#">[link]</a> · Reproducibility: [ ]</p>
-  <div class="box">
-    <dl class="fields">
-      <div><dt>Problem, requirements and constraints</dt><dd>[What problem, what the solution had to meet, which constraints mattered.]</dd></div>
-      <div><dt>Problem formulation</dt><dd>[States, actions, goal, cost; or variables, domains, constraints.]</dd></div>
-      <div><dt>Assumptions</dt><dd>[About the environment or data.]</dd></div>
-      <div><dt>Candidate methods</dt><dd>[Alternatives you considered.]</dd></div>
-      <div><dt>Choice and justification</dt><dd>[Why this one: completeness, optimality, complexity.]</dd></div>
-      <div><dt>Implementation</dt><dd>[Data structures, heuristics, parameters, tests.]</dd></div>
-      <div><dt>Results and verification</dt><dd>[Metric or test, with conditions.]</dd></div>
-      <div><dt>Supporting evidence</dt><dd>[Code, tests, worked example or result plots.]</dd></div>
-      <div><dt>Limitations</dt><dd>[Where the result stops being valid.]</dd></div>
-      <div><dt>Challenges encountered</dt><dd>[Obstacles and how you handled them.]</dd></div>
-      <div><dt>Reflection</dt><dd>[What changed after feedback or failure; what is still uncertain; what you would do differently.]</dd></div>
-      <div><dt>Outcome connection (SO1)</dt><dd>[How this shows formulation, choice of approach, alternatives weighed and verification.]</dd></div>
-      <div><dt>Sources and Gen AI disclosure</dt><dd>[Citations; disclosure, or "No Gen AI used".]</dd></div>
-    </dl>
-  </div>
-
-  <h3 id="card-b">Design card: [Design project title] (CO2 → SO2, engineering design)</h3>
-  <p class="small muted">Date and version: [ ] · Activity: [ ] · My role / team: [ ] · Design notes and demo: <a href="#">[link]</a></p>
-  <div class="box">
-    <p><strong>PEAS analysis</strong></p>
-    <div class="table-scroll" style="margin-bottom:18px">
-    <table>
-      <tr><th>Performance measure</th><th>Environment</th><th>Actuators</th><th>Sensors</th></tr>
-      <tr><td>[ ]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td></tr>
-    </table>
-    </div>
-    <dl class="fields">
-      <div><dt>Need and intended users</dt><dd>[The need it meets and who will use it.]</dd></div>
-      <div><dt>Requirements and specifications</dt><dd>[What it must do; measurable success criteria.]</dd></div>
-      <div><dt>Environment properties</dt><dd>[Observable? Deterministic? Episodic? Static? Discrete? Single or multi-agent?]</dd></div>
-      <div><dt>Constraints</dt><dd>[Time, computation, data, cost, hardware.]</dd></div>
-      <div><dt>Alternatives considered</dt><dd>[At least two designs and why they were not chosen.]</dd></div>
-      <div><dt>Design rationale and trade-offs</dt><dd>[What you gained and gave up.]</dd></div>
-      <div><dt>Evaluation against specifications</dt><dd>[Did the demo meet each criterion?]</dd></div>
-      <div><dt>Implemented and tested vs. proposed</dt><dd>[What you actually built and tested, and what is only a proposal.]</dd></div>
-      <div><dt>Gaps and limitations</dt><dd>[Stated honestly.]</dd></div>
-      <div><dt>Challenges encountered</dt><dd>[What was hardest and how you handled it.]</dd></div>
-      <div><dt>Reflection</dt><dd>[What you learned; what you would redesign and why.]</dd></div>
-      <div><dt>Outcome connection (SO2)</dt><dd>[How this meets requirements under constraints, with evidence.]</dd></div>
-      <div><dt>Sources and Gen AI disclosure</dt><dd>[Citations; disclosure, or "No Gen AI used".]</dd></div>
-    </dl>
-    <p style="margin-top:8px"><strong>Trade-offs and broader considerations</strong></p>
-    <div class="table-scroll">
-    <table>
-      <tr><th>Consideration</th><th>Trade-off or impact (or "not applicable because …")</th></tr>
-      <tr><td>Computational cost</td><td>[ ]</td></tr>
-      <tr><td>Reliability</td><td>[ ]</td></tr>
-      <tr><td>Safety and health</td><td>[ ]</td></tr>
-      <tr><td>Privacy</td><td>[ ]</td></tr>
-      <tr><td>Social and welfare</td><td>[ ]</td></tr>
-      <tr><td>Environmental</td><td>[ ]</td></tr>
-      <tr><td>Economic</td><td>[ ]</td></tr>
-    </table>
-    </div>
-  </div>
-</section>
-
-<!-- 4. COMMUNICATION -->
-<section id="communication">
-  <h2>4. Critical Thinking and Communication</h2>
   <div class="cols-2">
-    <div class="box">
-      <div class="tag">CO3 → SO7 · Acquiring new knowledge</div>
-      <h3>[Literature review title]</h3>
-      <dl>
-        <dt>Date, activity and evidence</dt><dd>[Date] · [Activity] · <a href="#">[Link]</a></dd>
-        <dt>Knowledge gap</dt><dd>[What you needed to find out.]</dd>
-        <dt>Sources</dt><dd>[Citations; mark the ones you found yourself.]</dd>
-        <dt>Central ideas</dt><dd>[The main idea of each source, in your words.]</dd>
-        <dt>Evidence and limitations of the claims</dt><dd>[What supports them, where they fall short, where sources disagree.]</dd>
-        <dt>New knowledge and link to prior topics</dt><dd>[ ]</dd>
-        <dt>How it informed my work</dt><dd>[Your reasoning, implementation or interpretation of results.]</dd>
-        <dt>Questions I would investigate next</dt><dd>[ ]</dd>
-        <dt>Outcome connection (SO7)</dt><dd>[How this shows finding gaps, learning on your own and applying it.]</dd>
-        <dt>Gen AI disclosure</dt><dd>[Disclosure, or "No Gen AI used".]</dd>
-      </dl>
-    </div>
-    <div class="box">
-      <div class="tag">CO4 → SO3 · Communication</div>
-      <h3>[Technical paper / demonstration title]</h3>
-      <dl>
-        <dt>Paper explained</dt><dd>Problem: [ ] · Method: [ ] · Results: [ ] · Conclusions: [ ]</dd>
-        <dt>Figures, examples and citations</dt><dd>[Key figures, tables, equations; full citation of the paper.]</dd>
-        <dt>Demonstration</dt><dd>[What you demonstrated, following the activity instructions.]</dd>
-        <dt>Audience and adaptation</dt><dd>[How you adjusted the explanation.]</dd>
-        <dt>Hard question and my answer</dt><dd>[ ]</dd>
-        <dt>Feedback and what I revised</dt><dd>[ ]</dd>
-        <dt>Self-assessment</dt><dd>[One strength, one improvement.]</dd>
-        <dt>Outcome connection (SO3)</dt><dd>[How this shows written, mathematical, visual and oral communication.]</dd>
-        <dt>Date, role and Gen AI disclosure</dt><dd>[ ]</dd>
-      </dl>
-      <p class="links small"><a href="#">Paper</a><a href="#">Slides</a><a href="#">Recording</a></p>
-    </div>
+    <div class="box"><p><strong>What I used to think.</strong> I had the misconception of thinking that a faster algorithm was automatically considered a better algorithm.</p></div>
+    <div class="box"><p><strong>What I understand now.</strong> Fair comparisons need repeated measurements and more than one criterion. In the Python benchmark, one timing showed NumPy 14.1× faster, but warm-up runs and medians of up to 31 runs gave 134×. In Search 3.7, the fastest algorithms (BFS and DFS) returned worse paths than A*. Speed, optimality and cost have to be measured together. (Evidence: Python report, Section 8.2; Search notebook, comparison table.)</p></div>
   </div>
-  <p style="margin-top:20px"><strong>Forum contribution (optional).</strong> [Link or sanitized excerpt, why it was valuable, and how you responded to others.]</p>
+  <dl class="fields" style="margin-top:22px">
+    <div><dt>Telling AI approaches apart</dt><dd>Before, I saw search algorithms as interchangeable. Now I choose by what the problem needs: A* or UCS when the path must be optimal, local search when memory is limited and any valid solution works (8-Queens), and Monte Carlo sampling when the state is hidden (Briscas).</dd></div>
+    <div><dt>Evaluating evidence</dt><dd>Before, I accepted a result or an AI explanation at face value. Now I check it: medians over repeated runs, 95% confidence intervals in the local search experiments, rule tests in Briscas, and testing ChatGPT&#x27;s claim about NumPy against our own measurements before accepting it.</dd></div>
+    <div><dt>Solving problems</dt><dd>Before, I started coding right away. Now I start by formulating the problem: reducing infinite positions to 35 visibility-graph vertices, and adding repeated-state detection in Missionaries and Cannibals, which cut node expansions from 10,963 to 13.</dd></div>
+    <div><dt>Communicating technical ideas</dt><dd>Before, I reported results as raw program output. Now I present them as comparison tables, figures and videos that state the question, method, result and limits, like the algorithm comparison in Search 3.7 and the results tables in Local Search.</dd></div>
+  </dl>
 </section>
 
-<!-- 5. GEN AI -->
+<p class="group">Course outcomes</p>
+<section id="co1">
+  <p class="label">CO1 → ABET SO1</p>
+  <h2>AI Understanding and Application</h2>
+  <div class="project">
+    <h3>Robot path planning with polygonal obstacles (AIMA Problems 3.7 and 3.9)</h3>
+    <p class="byline">November 9, 2026 · Role: Group project with Armando J Moreno Perez, Fabian S Rodriguez Ortega and Mitchell Romero Alvarez. My part: The team split the work two students per problem. I worked on Problem 3.9 (Missionaries and Cannibals), specifically part (a): formulating the problem by defining its states, actions and constraints, and mapping its state space</p>
+    <p class="actions"><a href="https://youtu.be/yqT0YRfY1zM">Video</a> <a href="https://drive.google.com/file/d/1WNCvUx3yTNTkCQcHnLyzZ9Md9Dua2vB8/view?usp=share_link">Notebook (PDF)</a></p>
+  </div>
+  <div class="box">
+    <dl class="fields">
+      <div><dt>Problem and assumptions</dt><dd>A robot must find the shortest collision-free path from S = (60, 165) to G = (400, 20) on a plane with eight convex polygonal obstacles (33 vertices). Assumptions: a point robot, straight-line motion and Euclidean distance as cost. The plane has infinitely many positions, but a shortest path only changes direction at obstacle vertices, so we reduced the problem to a visibility graph of 35 states (33 vertices plus S and G) and 121 edges.</dd></div>
+      <div><dt>Approach</dt><dd>We defined the problem with AIMA&#x27;s Problem class (actions = vertices visible in a straight line, path cost = Euclidean distance, heuristic h = straight-line distance to the goal) and ran A*, uniform-cost, breadth-first and depth-first graph search from the aima-python repository.</dd></div>
+      <div><dt>Why this method, compared with alternatives</dt><dd>A* with the straight-line heuristic is optimal because that heuristic never overestimates the remaining distance. UCS is also optimal but uses no heuristic to guide it. BFS minimizes the number of steps, not the distance, and DFS gives no optimality guarantee. Running all four tested these properties in practice.</dd></div>
+      <div><dt>Results and supporting evidence</dt><dd>A* and UCS found the same optimal path, with cost 407.68; A* took 0.45 ms against 1.07 ms for UCS. BFS (cost 469.11, 0.13 ms) and DFS (cost 620.94, 0.12 ms) were faster but not optimal. In Problem 3.9 (Missionaries and Cannibals), breadth-first graph search found the optimal 11-crossing solution; of 32 possible states, 16 are reachable, and repeated-state checking cut expansions from 10,963 (tree search) to 13 (graph search). Evidence: path plots and comparison table in the notebook.</dd></div>
+      <div><dt>Limitations</dt><dd>The model assumes a point robot and convex obstacles; a real robot would need the obstacles enlarged by its radius. Execution times are single sub-millisecond runs on one computer, so the speed ranking is only indicative. Building the visibility graph checks every pair of vertices, which grows quadratically with the number of vertices.</dd></div>
+      <div><dt>My contribution, challenges and what I learned</dt><dd>My part: The team split the work two students per problem. I worked on Problem 3.9 (Missionaries and Cannibals), specifically part (a): formulating the problem by defining its states, actions and constraints, and mapping its state space. Challenge: turning the textbook figure into exact coordinates and checking that no edge passes through an obstacle. Learned: a good problem formulation can turn an infinite problem into a small graph. Would do differently: repeat each timing and report the median, as we did in our benchmarking assignment.</dd></div>
+      <div><dt>Gen AI disclosure</dt><dd>We used ChatGPT and Claude to explain the assignment, as learning and research resources, and to help write and debug parts of the code. We treated AI responses as suggestions, not evidence: every result reported comes from running the code in our notebook.</dd></div>
+    </dl>
+  </div>
+  <p class="small muted note">Other course topics this work covers: Local search (AIMA Exercise 4.4): compared steepest-ascent, first-choice and random-restart hill climbing and simulated annealing on 8-Queens and 8-Puzzle. <a href="https://www.youtube.com/watch?v=0MUia_wB-YM">Video</a> · <a href="https://drive.google.com/file/d/19oadZeXunCxG6UZaOpw5ppkXzVUR1mwR/view?usp=share_link">Notebook (PDF)</a> · My part: I wrote the introduction and the abstract</p>
+</section>
+
+<section id="co2">
+  <p class="label">CO2 → ABET SO2</p>
+  <h2>AI Application Design</h2>
+  <div class="project">
+    <h3>Monte Carlo agent for Briscas (Adversarial AI in Games)</h3>
+    <p class="byline">November 20, 2026 · Role: Group project with Armando J Moreno Perez, Fabian S Rodriguez Ortega and Mitchell Romero Alvarez. My part: I wrote the abstract, summarizing the agent, the experimental design and the results, and I also helped write the code for the game and the agents.</p>
+    <p class="actions"><a href="https://youtu.be/vgwXkbz9WXo">Video</a> <a href="https://drive.google.com/file/d/1lkEYX3CV9iBhpu3sM9jaG9pJm2dAF0_c/view?usp=share_link">Notebook (PDF)</a></p>
+  </div>
+  <div class="box">
+    <dl class="fields">
+      <div><dt>Need and intended users</dt><dd>Briscas is a popular Spanish card game in Puerto Rico. Players who want to practice need a computer opponent that plays well without cheating, that is, without seeing the opponent&#x27;s hand. Intended users: casual players who want a fair, challenging opponent.</dd></div>
+      <div><dt>Requirements and constraints</dt><dd>The agent must play only legal cards, decide using only what a human player would know (its own hand, the visible trump and cards already played), and decide fast enough for interactive play. Rules: two players, 40-card Spanish deck, three-card hands, a revealed trump suit, 20 tricks and 120 total points. Optional house rules such as the seven-for-trump exchange were excluded.</dd></div>
+      <div><dt>PEAS</dt><dd>Performance: final point margin (out of 120) and win rate · Environment: two-player Briscas, partially observable, stochastic, sequential, discrete and competitive multi-agent · Actuators: playing one card from its hand each trick · Sensors: its own hand, the visible trump card, cards already played and the scores, never the opponent&#x27;s real hand</dd></div>
+      <div><dt>Alternatives and design decisions</dt><dd>We compared three agents: a random player (baseline), a rule-based heuristic player (capture valuable tricks with the cheapest winning card, otherwise discard low non-trumps), and a Monte Carlo agent. Full minimax was not practical because the opponent&#x27;s hand and the deck order are hidden. We chose Monte Carlo: for each card it could play, it samples opponent hands and deck orders consistent with what it has seen, simulates the rest of the game, and plays the card with the best average point margin. The same sampled worlds are reused for every candidate card to reduce random variation.</dd></div>
+      <div><dt>Evaluation</dt><dd>We played 360 games: 45 fixed-seed deals per condition, each played twice with the players swapping seats. Against the random player, Monte Carlo won 91.1% of games with 8 simulations per card and 88.9% with 32, by about 41 points on average. Against the heuristic player, going from 8 to 32 simulations raised the win rate from 55.6% to 71.1% and the average margin from 6.2 to 14.4 points. Unit tests passed for the deck, trick rules, trump priority, 120-point conservation, information hiding and legal moves.</dd></div>
+      <div><dt>Implemented and tested vs. proposed</dt><dd>Implemented and tested: the full two-player game engine, three agents, rule tests and the 360-game evaluation. Not tested: play against human players, stronger agents or other house rules.</dd></div>
+      <div><dt>Limitations</dt><dd>The agent was only tested against two simple opponents. Its simulations use the heuristic player for both sides, so its estimates inherit that player&#x27;s weaknesses. With 45 deals per condition, the results have limited statistical precision.</dd></div>
+      <div><dt>My contribution, challenges and what I learned</dt><dd>My part: I wrote the abstract, summarizing the agent, the experimental design and the results, and I also helped write the code for the game and the agents. Challenge: making sure the agent never peeked at hidden information while still simulating possible futures. Learned: sampling possible worlds lets an agent decide well under partial observability. Would do differently: test against human players and stronger agents, and use more deals per condition.</dd></div>
+      <div><dt>Gen AI disclosure</dt><dd>We used ChatGPT and Claude to explain the assignment, as learning and research resources, and to help write and debug parts of the code; ChatGPT also helped draft and revise text. We treated AI responses as suggestions, not evidence: every reported result comes from running the code in our notebook, and the game engine was checked with rule tests.</dd></div>
+    </dl>
+    <div class="table-scroll" style="margin-top:6px">
+    <table>
+      <tr><th>Trade-off</th><th>How it affected the design</th></tr>
+      <tr><td>Computational cost</td><td>More simulations improved play against the heuristic player but raised the median decision time from about 1.4 ms to 5.5–6 ms, which is still fast enough for interactive play.</td></tr>
+      <tr><td>Reliability</td><td>Fixed seeds, seat swapping and rule tests make the results reproducible and the engine verifiably correct. Performance against the stronger opponent depends on the simulation budget.</td></tr>
+      <tr><td>Safety</td><td>Not applicable: a card game with no physical or safety-critical effects.</td></tr>
+      <tr><td>Privacy</td><td>The agent never accesses the opponent&#x27;s hidden hand; it uses only public information, like a fair human player. No personal data is collected.</td></tr>
+      <tr><td>Social and environmental effects</td><td>A fair, non-cheating opponent supports a culturally relevant game. Energy use is negligible at a few milliseconds per decision.</td></tr>
+    </table>
+    </div>
+  </div>
+</section>
+
+<section id="co3">
+  <p class="label">CO3 → ABET SO7</p>
+  <h2>Literature-Informed Learning</h2>
+  <div class="project">
+    <h3>Essay and debate: “Is Artificial Intelligence Real Intelligence — Made by Humans?”</h3>
+    <p class="byline">November 13, 2026 · Group A: Armando J Moreno Perez, Fabián S Rodríguez Ortega, Mitchell Romero Alvarez and Lorenzo A Torres Berrios · I argued Position B (AI is not yet real intelligence) with Armando</p>
+    <p class="actions"><a href="https://youtu.be/H9l2IxYloGM">Debate video</a> <a href="https://drive.google.com/file/d/1rhwNM07KTYibEabbS8Hbbrb-omU9mBGS/view?usp=share_link">Essay (PDF)</a></p>
+  </div>
+  <div class="box">
+    <dl class="fields">
+      <div><dt>Sources examined</dt><dd>Turing, “Computing machinery and intelligence” (1950); Silver et al., “Mastering the game of Go with deep neural networks and tree search,” Nature (2016); Searle, “Minds, brains, and programs” (1980); Chollet, “On the measure of intelligence,” arXiv (2019); Mudd, “Reason is more than a tool,” Aeon (2026); Lindsey, “Emergent Introspective Awareness in Large Language Models,” Anthropic (2025); Agüera y Arcas and Manyika, Noema (2025); Jumper et al., AlphaFold, Nature (2021); and Herculano-Houzel et al., “The elephant brain in numbers” (2014). Full IEEE citations are in the essay.</dd></div>
+      <div><dt>Central ideas</dt><dd>Turing proposes judging intelligence by behavior rather than origin, and AlphaGo shows strategic planning by a non-biological system. On our side (Position B), Chollet argues intelligence should be measured by how efficiently a system acquires new skills, since high performance can come from huge amounts of data and training; Mudd, drawing on Hume and Kant, argues that good performance is not the same as understanding why. Searle&#x27;s Chinese Room argues that following rules can produce correct answers without understanding, and Harnad, Bender and Koller argue that meaning requires grounding in experience of the world.</dd></div>
+      <div><dt>Evidence and limitations</dt><dd>AlphaGo&#x27;s success is strong evidence of capability, but only within one task, and the Turing test checks behavior, not understanding. Chollet&#x27;s argument gives clearer evaluation criteria (how much training a system needed and how it handles unfamiliar problems), but humans also work toward goals set by others. The Chinese Room is a debated philosophical argument: understanding might belong to the whole system rather than to each part. Anthropic&#x27;s introspection study is recent company research on specific conditions, and detecting an internal change does not by itself show understanding or awareness.</dd></div>
+      <div><dt>Connection to course concepts</dt><dd>The debate is Chapter 1&#x27;s four approaches to AI in practice: the Turing test is “acting humanly,” while our course designs rational agents judged by performance. Atlas&#x27;s LiDAR and cameras are an agent&#x27;s sensors and percepts (Chapter 2, PEAS). AlphaGo combines deep neural networks with Monte Carlo tree search, the same family of sampling-based game search we used for our Briscas agent (Chapter 5).</dd></div>
+      <div><dt>What I learned and how I used it</dt><dd>Preparing Position B, I learned to separate three things that are easy to mix up: performing a task, understanding it, and being conscious. I used Chollet&#x27;s distinction between skill and intelligence to argue that benchmark performance alone is not proof, and the steelman exercise forced me to answer the other side&#x27;s hardest point: that the definition of intelligence keeps moving every time AI achieves something new. Our group concluded that artificial intelligence is possible in principle, but current evidence is not enough to say it already exists.</dd></div>
+      <div><dt>Questions I would investigate next</dt><dd>How can we tell understanding from imitation using behavior alone? Would tests of truly new problems with few examples, as Chollet proposes, change the answer? Does a robot with sensors that learns from the world over time answer the embodied-cognition argument?</dd></div>
+      <div><dt>My contribution, challenges and what I learned</dt><dd>With Armando, I researched and argued Position B: that intelligence requires more than computational performance, and that current AI does not show understanding. Challenge: presenting philosophical arguments with evidence, and responding fairly to Position A&#x27;s strongest point. Learned: neither side fully changed its mind, but both became more precise about what evidence would count. Would do differently: Next time I would spend more time researching stronger arguments and counterarguments.</dd></div>
+      <div><dt>Gen AI disclosure</dt><dd>We used Claude and ChatGPT to research and understand the sources, prepare arguments for the debate, suggest structure for the essay, and act as a debate opponent to test the validity and strength of our arguments. We treated their answers as material to verify, not as authoritative sources.</dd></div>
+    </dl>
+  </div>
+
+  <div class="project" style="margin-top:32px">
+    <h3>Individual essay: “La IA generativa y la imprenta” (Generative AI and the printing press)</h3>
+    <p class="byline">October 5, 2026 · Lorenzo Torres Berrios · Response to “Is generative AI a new technological revolution?”</p>
+    <p class="actions"><a href="https://drive.google.com/file/d/1d5dXJh2-Q2r9Wk4Dy2qCJ51yFvtcFLVp/view?usp=share_link">Essay (PDF)</a></p>
+  </div>
+  <div class="box">
+    <dl class="fields">
+      <div><dt>Sources examined</dt><dd>S. Lynch, “Inside the AI Index: 12 takeaways from the 2026 report,” Stanford HAI, Apr. 2026; M. Roser, “Technology over the long run,” Our World in Data, Feb. 2023.</dd></div>
+      <div><dt>Central ideas and how I used them</dt><dd>I compared the printing press and generative AI in education: both removed schools&#x27; monopoly on teaching. Lynch reports that four of five U.S. high school and college students use AI for schoolwork, while only about half of schools have AI policies; Roser shows that technologies become common before we understand their reach. I argued that a printed book has a known author and is verifiable, while generative AI often gives answers without sources.</dd></div>
+      <div><dt>Evidence and limitations</dt><dd>Usage figures show how many students use AI, not whether they learn better. As Roser notes, a technology&#x27;s real impact can only be judged looking back, so this question must be revisited in the future.</dd></div>
+      <div><dt>Gen AI disclosure</dt><dd>I used Claude to generate notes, structure arguments and brainstorm. I had planned to compare the technology and information available in each era, but chose Claude&#x27;s suggestion to focus on verifying information and sources. I wrote the essay myself.</dd></div>
+    </dl>
+  </div>
+  <p class="small muted note">Also literature-informed: our Briscas agent (CO2) is a Perfect Information Monte Carlo design. Reading Arjonilla, Saffidine and Cazenave, “Perfect Information Monte Carlo with Postponing Reasoning” (arXiv:2408.02380, 2024), explained its main weakness, “strategy fusion,” and why our 71% result against the heuristic player may be optimistic.</p>
+</section>
+
+<section id="co4">
+  <p class="label">CO4 → ABET SO3</p>
+  <h2>Technical Communication</h2>
+  <div class="project">
+    <h3>Technical report: “Programming Assignment 1: Is Python Really Slow? It Depends!”</h3>
+    <p class="byline">A. J. Moreno Perez, F. S. Rodriguez Ortega, M. Romero Alvarez and L. A. Torres Berrios, October 14, 2026 · My part: I did Sections 3 and 4 of this project: I ran the experiments, analyzed the performance results, and investigated how data types (float32, float64 and int64) affect speed. I also contributed to writing the report and recorded the video with the team</p>
+    <p class="actions"><a href="https://youtu.be/VfZ21Z7h0QU">Video</a> <a href="https://drive.google.com/file/d/1B7Rkf9QQ5pV5Yt9SXqcswS_Q6MdlL1Y1/view?usp=share_link">Notebook (PDF)</a></p>
+  </div>
+  <div class="box">
+    <dl class="fields">
+      <div><dt>Problem</dt><dd>When is pure Python slow, when does NumPy give a significant speedup, and why? We hypothesized that NumPy would be much faster for large arrays and about the same for small ones.</dd></div>
+      <div><dt>Method</dt><dd>Four baseline experiments: element-wise vector multiplication and matrix multiplication, each in pure Python and in NumPy, mathematically equivalent. Vectors from 1 to 1,000,000 elements and square matrices from 2×2 to 256×256; data generated with a fixed seed (2026); warm-up runs; the median of up to 31 runs per result; and a comparison of float32, float64 and int64.</dd></div>
+      <div><dt>Results</dt><dd>NumPy was slower than pure Python for a single element (0.6×) but about 6,243× faster for 256×256 matrix multiplication. Data type mattered as much as size: at 256×256, int64 took 9.89 ms against 77.2 µs for float64 and 24.4 µs for float32, so int64 was about 128× slower than float64. Converting integers to float64, multiplying and converting back was about 73× faster than direct integer multiplication. (Report, Figures 1–3.)</dd></div>
+      <div><dt>Conclusions</dt><dd>NumPy&#x27;s advantage depends on problem size and data type, not just on using NumPy. Measurement method matters: a single timing suggested a 14.1× speedup, while warm-up runs and medians gave 134×. Limits: all runs were on one machine, and the cause of the int64 slowdown was not fully established.</dd></div>
+      <div><dt>Demonstration</dt><dd>We recorded a video presenting the experiment and its results (link above), alongside the notebook with the code, measurements and figures.</dd></div>
+      <div><dt>Adapting to the audience</dt><dd>We wrote the report for engineers: it states a hypothesis, explains why NumPy can be faster (fixed-size arrays of a single type, operations run in pre-compiled C code), and presents results as speedup ratios and figures. Figure 2 marks with a dashed line where Python was faster, so the crossover point is visible at a glance.</dd></div>
+      <div><dt>Questions and feedback</dt><dd>I did not receive questions or feedback on this report or video.</dd></div>
+      <div><dt>My contribution, challenges and what I learned</dt><dd>My part: I did Sections 3 and 4 of this project: I ran the experiments, analyzed the performance results, and investigated how data types (float32, float64 and int64) affect speed. I also contributed to writing the report and recorded the video with the team. Challenge: making the timing fair, since Python and NumPy needed identical data and the slow pure Python tests could not be repeated as often. Learned: clear figures and a stated hypothesis make results easier to follow than raw timings. Would do differently: run the tests on more than one computer and investigate the int64 slowdown further.</dd></div>
+      <div><dt>Gen AI disclosure</dt><dd>We used ChatGPT and Claude to help explain the assignment, for research (learning how to use Python, NumPy and Jupyter Notebook), writing and debugging the timing and measurement code, and suggesting explanations for our results. We treated the AI&#x27;s answers as suggestions to test, not as evidence; every result comes from our own measurements.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<p class="group">Reflection</p>
 <section id="genai">
-  <h2>5. Learning with Gen AI</h2>
-  <p><strong>Permitted uses.</strong> [What the syllabus and each activity allowed.] I did not use Gen AI during quizzes or exams without explicit authorization, and I did not share protected course material or personal data with AI tools.</p>
-  <h3>Gen AI log</h3>
+  <h2>Use of Gen AI</h2>
   <div class="table-scroll">
   <table>
-    <tr><th>Date</th><th>Tool / model</th><th>Artifact and part</th><th>Purpose and scope</th><th>Accepted / changed / rejected</th><th>Verified by</th></tr>
-    <tr><td>[Date]</td><td>[Tool]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td>[Tests / sources / reasoning]</td></tr>
-    <tr><td>[Date]</td><td>[Tool]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td>[Tests / sources / reasoning]</td></tr>
-    <tr><td>[Date]</td><td>[Tool]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td>[Tests / sources / reasoning]</td></tr>
+    <tr><th>Tool</th><th>Used in</th><th>Its role</th><th>How I checked or revised its output</th></tr>
+    <tr><td>ChatGPT, Oct 2026</td><td>Python Fast or Slow, analysis</td><td>Suggested that NumPy is not always faster than pure Python and that its speed depends on problem size and data type</td><td>We tested the claim with fixed-seed benchmarks (medians of repeated runs; float32, float64 and int64). Our data supported it and added a case it didn&#x27;t state: NumPy was slower than Python for a single element (0.6×).</td></tr>
+    <tr><td>ChatGPT and Claude, Nov 2026</td><td>Local Search 4.4 and Briscas notebooks</td><td>Explaining the assignments, research help, writing and debugging code, revising text</td><td>We treated responses as suggestions: every reported result comes from running our own code, and the Briscas engine passed rule tests.</td></tr>
+    <tr><td>Claude, Oct 2026</td><td>Individual essay: generative AI and the printing press</td><td>Generating notes, structuring arguments and brainstorming</td><td>I chose its suggestion to focus on verifying sources instead of my original idea, and wrote the essay myself.</td></tr>
+    <tr><td>Claude and ChatGPT, Nov 2026</td><td>AI intelligence debate and essay</td><td>Researching and understanding sources, preparing arguments, suggesting essay structure, and acting as a debate opponent</td><td>We treated its answers as material to verify, not as authoritative sources, and tested our arguments against it before the debate.</td></tr>
+    <tr><td>Claude, Dec 2026</td><td>This portfolio</td><td>Helped structure the portfolio, build the website template and draft text from my project files</td><td>I checked every number against my notebooks and reports and revised the wording.</td></tr>
   </table>
   </div>
   <dl class="fields" style="margin-top:22px">
-    <div><dt>Where the tool got it wrong</dt><dd>[One case, how you caught it, what you did instead.]</dd></div>
-    <div><dt>How my analysis changed the output</dt><dd>[What you rewrote or corrected, with a short sanitized excerpt.]</dd></div>
-    <div><dt>How my use changed over the semester</dt><dd>[From asking for answers, to using it as a tutor, to using it as a sparring partner; an example of each.]</dd></div>
+    <div><dt>Where it was wrong</dt><dd>We did not record a case where an AI claim turned out to be false, because we checked every claim by running our own code. The closest case was in the Python benchmark: ChatGPT&#x27;s explanation was correct but incomplete. It said data type affects NumPy&#x27;s speed, but gave no sizes or numbers. Our measurements showed how large the effect was (int64 about 128× slower than float64) and found a fix it hadn&#x27;t mentioned (converting to float64 first was about 73× faster).</dd></div>
+    <div><dt>How my use changed</dt><dd>My use moved from instrumental to dialogic, as the course set out to explore. In October I used AI mostly as an instrument: explaining assignments and helping write and debug timing code for the Python benchmark, then testing its claims against our measurements. In my individual essay it became a brainstorming partner: I compared its suggestion with my own plan and chose the stronger angle, but wrote the essay myself. By the November debate we used it as a sparring partner, arguing against it to test whether our arguments held up. I disclosed each use in IEEE citation format, as required by UPR policy (Certification 66, 2024–2025).</dd></div>
   </dl>
-  <blockquote><strong>Disclosure (one per artifact).</strong> I used [tool/model, date] to [purpose] in [part of this artifact]. I revised [changes], rejected [issue], and checked the result through [tests/sources/reasoning]. My own contribution was [specific work].</blockquote>
 </section>
 
-<!-- 6. LESSONS LEARNED -->
 <section id="lessons">
-  <h2>6. Lessons Learned</h2>
-  <p class="intro">Each lesson refers to a specific artifact, revision or piece of feedback. Concrete next steps are in Section 7.</p>
+  <h2>Reflection and Growth</h2>
   <dl class="fields">
-    <div><dt>A failed approach</dt><dd>[What you tried, why it failed, how you found out.]</dd></div>
-    <div><dt>The correction</dt><dd>[What you changed, with before and after evidence.]</dd></div>
-    <div><dt>A remaining limitation</dt><dd>[What you still do not fully understand.]</dd></div>
-    <div><dt>What I would do differently</dt><dd>[The specific change, and why.]</dd></div>
-    <div><dt>Response to feedback</dt><dd>[A piece of instructor or peer feedback and what you did with it.]</dd></div>
-    <div><dt>Difficulties I overcame</dt><dd>[What was hard and how you got past it.]</dd></div>
-    <div><dt>My contribution to team work</dt><dd>[Exactly what you did, as distinct from your teammates.]</dd></div>
-    <div><dt>Final questionnaire reflection</dt><dd>[What it showed, within UPRM and ECE exam rules.]</dd></div>
+    <div><dt>An unsuccessful attempt and what changed</dt><dd>Our first Python baseline timed each test once without warm-up and suggested NumPy was 14.1× faster overall. We redid every baseline test with warm-up runs and medians of up to 31 runs, which gave 134×: the original method was misleading. (Python report, Sections 2.3 and 8.2.) In Local Search, steepest-ascent hill climbing stopped on a plateau in 2,520 of 3,000 8-Queens trials, which showed us why random restarts and simulated annealing are needed.</dd></div>
+    <div><dt>Feedback I acted on</dt><dd>On several occasions, members of my group suggested changes to parts of my report writing to make it easier to understand, and I revised those parts. The professor also regularly reminded us of assignment deadlines, which helped us plan our work.</dd></div>
+    <div><dt>Difficulties I overcame</dt><dd>Rebuilding the Search 3.7 obstacle figure as exact coordinates and writing a correct visibility check, and designing a Briscas agent that simulates the future without ever seeing hidden cards.</dd></div>
+    <div><dt>What I would now do differently</dt><dd>I would repeat and take the median of timing measurements in every experiment (our Search 3.7 times were single runs), and compare algorithms on the same instances and budgets; our local search comparison used different samples per algorithm, which limited direct comparison.</dd></div>
+    <div><dt>Limitations that remain</dt><dd>Our experiments ran on one computer, the Briscas agent was never tested against people, and we observed that NumPy was much slower with integers than with floats but did not fully establish why (our threading test was inconclusive).</dd></div>
+    <div><dt>My contribution to team work</dt><dd>Throughout the semester, Group A communicated well, and we divided the work fairly among the four of us: the code, the reports and the video presentations. My own contributions were Problem 3.9(a) in the search assignment, running the experiments and the data-type investigation in the Python benchmark, the abstract and part of the code for the Briscas agent, the introduction and abstract for Local Search, and arguing Position B with Armando in the AI intelligence debate.</dd></div>
   </dl>
 </section>
 
-<!-- 7. PROFESSIONAL OUTLOOK -->
 <section id="outlook">
-  <h2>7. Professional Outlook</h2>
-  <p><strong>Direction:</strong> [AI field or career path]. <strong>Why:</strong> [How it connects to this course.]</p>
+  <h2>Professional Outlook and Next Steps</h2>
+  <p><strong>Direction:</strong> IoT, embedded systems and cloud computing applications: devices that make decisions locally under hardware limits, and cloud services that must scale efficiently. This course showed me how to choose and measure algorithms by their cost in time and memory, which both fields depend on.</p>
   <div class="table-scroll">
   <table>
-    <tr><th>Learning goal</th><th>Resource / strategy</th><th>How I will check progress</th><th>Target date</th></tr>
-    <tr><td>[Goal 1]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td></tr>
-    <tr><td>[Goal 2]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td></tr>
+    <tr><th>Learning goal</th><th>How I will pursue it</th><th>How I will check progress</th></tr>
+    <tr><td>Run a search algorithm or small machine learning model on a microcontroller or Raspberry Pi</td><td>Raspberry Pi projects and the TensorFlow Lite documentation, applying the search and agent design methods from this course</td><td>A working demo with measured latency and memory use, by May 2027</td></tr>
+    <tr><td>Deploy a small cloud service that processes IoT sensor data</td><td>AWS Cloud Practitioner Essentials course on AWS Skill Builder, then a small project on AWS</td><td>A deployed demo with measured response time and monthly cost, by August 2027</td></tr>
   </table>
   </div>
-  <p class="links" style="margin-top:18px"><a href="#">CV (PDF)</a><a href="#">LinkedIn</a><a href="#">GitHub</a></p>
 </section>
 
-<!-- ABET SELF-ASSESSMENT -->
 <section id="abet">
   <h2>ABET Self-Assessment</h2>
   <div class="table-scroll">
   <table>
-    <tr><th>Outcome</th><th>Artifact</th><th>Specific evidence</th><th>Strengths</th><th>Limitations, what I learned, to improve</th></tr>
-    <tr><td>CO1 → SO1 Problem solving</td><td><a href="#card-a">Artifact card</a></td><td>[How the evidence shows it]</td><td>[ ]</td><td>[ ]</td></tr>
-    <tr><td>CO2 → SO2 Engineering design</td><td><a href="#card-b">Design card</a></td><td>[How the evidence shows it]</td><td>[ ]</td><td>[ ]</td></tr>
-    <tr><td>CO3 → SO7 New knowledge</td><td>[Literature review, Gen AI]</td><td>[How the evidence shows it]</td><td>[ ]</td><td>[ ]</td></tr>
-    <tr><td>CO4 → SO3 Communication</td><td>[Paper and demonstration]</td><td>[How the evidence shows it]</td><td>[ ]</td><td>[ ]</td></tr>
-    <tr><td>Optional: SO4 Ethics</td><td>[If supported]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td></tr>
-    <tr><td>Optional: SO5 Teamwork</td><td>[If supported]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td></tr>
-    <tr><td>Optional: SO6 Experimentation</td><td>[If supported]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td></tr>
-  </table>
-  </div>
-  <p style="margin-top:18px"><strong>Overall reflection.</strong> [2–3 sentences on your growth as an engineering professional and what you will keep working on.]</p>
-</section>
-
-<!-- UPDATE LOG -->
-<section id="updates">
-  <h2>Update Log</h2>
-  <div class="table-scroll">
-  <table>
-    <tr><th>Date</th><th>Topic just finished</th><th>What I added or revised</th></tr>
-    <tr><td>[ ]</td><td>[ ]</td><td>[ ]</td></tr>
-    <tr><td>[ ]</td><td>[ ]</td><td>[ ]</td></tr>
+    <tr><th>Outcome</th><th>Artifact</th><th>Specific evidence</th><th>Reflection on my performance</th></tr>
+    <tr><td>SO1 Problem solving (CO1)</td><td><a href="#co1">Robot path planning (Search 3.7 and 3.9)</a></td><td>Formulated robot path planning as a 35-state visibility graph, justified A* with an admissible heuristic, compared four algorithms and verified the optimal 407.7 path; repeated-state detection cut Missionaries and Cannibals expansions from 10,963 to 13.</td><td>Strong in problem formulation and algorithm comparison; weaker in timing rigor (single runs). I learned that the formulation decides whether a problem is solvable at all.</td></tr>
+    <tr><td>SO2 Engineering design (CO2)</td><td><a href="#co2">Monte Carlo agent for Briscas</a></td><td>Designed a Monte Carlo Briscas agent under a no-peeking constraint, compared three alternatives, evaluated it in 360 seat-swapped games with rule tests, and analyzed the trade-off between simulations and decision time.</td><td>It met its purpose against simple opponents, but was not tested against humans or stronger agents. I learned to design around what an agent is allowed to know.</td></tr>
+    <tr><td>SO7 New knowledge (CO3)</td><td><a href="#co3">AI intelligence essay and debate; individual essay</a></td><td>Researched and argued Position B from primary sources (Chollet, Searle, Mudd), evaluated the limits of evidence on both sides, connected the debate to the course&#x27;s approaches to AI, and identified open questions; in my individual essay I used Stanford HAI and Our World in Data to compare generative AI with the printing press.</td><td>Strong at weighing evidence and stating limits; the debate showed me how to answer the strongest opposing argument. To improve: draw on more primary research and fewer summaries.</td></tr>
+    <tr><td>SO3 Communication (CO4)</td><td><a href="#co4">Python performance report and video</a></td><td>Wrote a formal technical report with a stated hypothesis, methodology, three figures and quantified results, and presented it in a video demonstration.</td><td>Clear figures and quantified conclusions; the first version relied on single timings, which we corrected. I learned to state limits alongside results.</td></tr>
   </table>
   </div>
 </section>
 
 </main>
+</div>
 
 <footer>
   <div class="wrap">
-    <p>ICOM5015 Artificial Intelligence · University of Puerto Rico, Mayagüez · Last updated [date]</p>
-    <p>Graded evidence is kept at [instructor-approved restricted location]; this page shows sanitized summaries only.</p>
-    <p>Gen AI disclosure for this portfolio: [tool, date, what it helped with, what you checked and revised].</p>
-    <p>Sources: <a href="#">[references]</a> · Collaborators acknowledged: [names, with consent] · Links checked on [date]</p>
+    <p>ICOM5015 Artificial Intelligence · University of Puerto Rico, Mayagüez · December 11, 2026</p>
+    <p>Graded evidence (project notebooks and reports) is kept in a private Google Drive folder shared only with the instructor.</p>
+    <p>Sources: Russell and Norvig, <em>Artificial Intelligence: A Modern Approach</em>; the aima-python repository; and the references listed in each project notebook and essay · Collaborators: Armando J Moreno Perez, Fabian S Rodriguez Ortega and Mitchell Romero Alvarez (group projects) · Gen AI used for this portfolio: Claude (Anthropic), December 2026: helped structure the portfolio, build the website template and draft text from my project files. I checked every number against my notebooks and reports and revised the wording.</p>
   </div>
 </footer>
 
+<a class="totop" href="#top" aria-label="Back to top">&#8593;</a>
+
 <script>
-  // Links to real web addresses (Drive, GitHub, YouTube...) open in a new tab.
   document.querySelectorAll('a[href^="http"]').forEach(function (a) { a.target = "_blank"; a.rel = "noopener"; });
+  document.querySelectorAll('.table-scroll table').forEach(function (t) {
+    var h = t.rows[0] ? Array.prototype.map.call(t.rows[0].cells, function (c) { return c.textContent; }) : [];
+    Array.prototype.slice.call(t.rows, 1).forEach(function (r) { Array.prototype.forEach.call(r.cells, function (c, i) { c.setAttribute('data-l', h[i] || ''); }); });
+  });
+  (function () {
+    var links = Array.prototype.slice.call(document.querySelectorAll('.topbar nav a'));
+    var nav = document.querySelector('.topbar nav');
+    var map = {};
+    links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+    var current = null;
+    function setActive(id) {
+      if (id === current || !map[id]) return;
+      current = id;
+      links.forEach(function (a) { a.classList.remove('active'); a.removeAttribute('aria-current'); });
+      var a = map[id]; a.classList.add('active'); a.setAttribute('aria-current', 'true');
+      if (nav.scrollWidth > nav.clientWidth) nav.scrollTo({ left: a.offsetLeft - 16, behavior: 'smooth' });
+    }
+    var sections = Object.keys(map).map(function (id) { return document.getElementById(id); }).filter(Boolean);
+    var topBtn = document.querySelector('.totop');
+    function onScroll() {
+      var y = window.scrollY + 120, id = null;
+      sections.forEach(function (sec) { if (sec.offsetTop <= y) id = sec.id; });
+      if (id) setActive(id);
+      if (topBtn) topBtn.classList.toggle('show', window.scrollY > 800);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  })();
 </script>
 </body>
 </html>
