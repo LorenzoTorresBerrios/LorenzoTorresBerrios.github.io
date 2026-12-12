@@ -37,7 +37,7 @@ Each artifact includes the problem, approach, results, limitations, my individua
 
 ## Evidence and privacy
 
-The page links to the project videos (YouTube) and to PDF versions of the notebooks, reports and essays. Graded files are kept in a **private Google Drive folder shared only with the instructor**, as the portfolio guidelines require, so they are not public. This repository does not contain assignment solutions, grades or personal data.
+The page links to the project videos (YouTube) and to view-only PDF versions of the notebooks, reports and essays on Google Drive, which anyone with the link can open. This repository itself contains only the website and this README: no grades or personal data.
 
 ## Group work
 
