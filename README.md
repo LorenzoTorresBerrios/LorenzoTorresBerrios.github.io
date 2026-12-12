@@ -56,7 +56,7 @@ To update the site, edit `index.html` and commit the change; GitHub Pages republ
 
 ## Gen AI disclosure
 
-Claude (Anthropic) was used in December 2026 to help structure the portfolio, build the website template and draft text from my project files. I checked every number against my notebooks and reports and revised the wording. The AI tools used in each project are disclosed in the portfolio, in line with UPR policy (Certification 66, 2024–2025).
+Claude (Anthropic) was used in December 2026 to help structure the portfolio, build the website template and draft text from my project files. I checked every number against my notebooks and reports and revised the wording. The AI tools used in each project are disclosed in the portfolio.
 
 ## References
 
