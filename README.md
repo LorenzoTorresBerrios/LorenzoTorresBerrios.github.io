@@ -1,6 +1,6 @@
 # AI Learning Portfolio — Lorenzo Torres Berrios
 
-**ICOM5015 Artificial Intelligence · University of Puerto Rico, Mayagüez · Fall 2026**
+**ICOM5015 Artificial Intelligence · University of Puerto Rico, Mayagüez · Fall 2026**<br>
 Computer Engineering · Class of 2027
 
 **Live site:** https://LorenzoTorresBerrios.github.io
@@ -45,6 +45,45 @@ Most programming assignments and the debate were completed by Group A:
 Armando J Moreno Perez, Fabian S Rodriguez Ortega, Mitchell Romero Alvarez and Lorenzo A Torres Berrios.
 The portfolio states my individual contribution to each project.
 
+## Website structure
+
+### Repository files
+```
+LorenzoTorresBerrios.github.io/
+├── index.html   # The entire portfolio: content, styles (CSS) and menu script
+└── README.md    # This file
+```
+
+### Page layout
+```
+index.html
+├── Top bar (sticky)        Name, course and links to every section
+├── Intro                   Name, program, university and course
+├── Overview
+│   ├── #about              About Me
+│   └── #growth             My Learning Journey (timeline, misconception, abilities)
+├── Course outcomes
+│   ├── #co1                AI Understanding and Application (CO1 → SO1)
+│   ├── #co2                AI Application Design (CO2 → SO2)
+│   ├── #co3                Literature-Informed Learning (CO3 → SO7)
+│   └── #co4                Technical Communication (CO4 → SO3)
+├── Reflection
+│   ├── #genai              Use of Gen AI
+│   ├── #lessons            Reflection and Growth
+│   ├── #outlook            Professional Outlook
+│   └── #abet               ABET Self-Assessment
+├── Footer                  Course, restricted-evidence note, sources, collaborators, Gen AI disclosure
+└── Back-to-top button      Appears after scrolling (on long pages and phones)
+```
+
+Each section can be linked directly by adding its ID to the address, for example `https://LorenzoTorresBerrios.github.io/#co2`.
+
+Each course-outcome section follows the same pattern:
+1. **Outcome label** (for example, CO1 → ABET SO1)
+2. **Project title**, date, team and my part
+3. **Evidence buttons:** video, notebook or essay (PDF)
+4. **Fields:** problem, approach, results, limitations, my contribution and Gen AI disclosure
+
 ## How the site is built
 
 - A single self-contained `index.html` file: HTML and CSS, with a small amount of JavaScript for the menu.
@@ -57,7 +96,6 @@ To update the site, edit `index.html` and commit the change; GitHub Pages republ
 ## Gen AI disclosure
 
 Claude (Anthropic) was used in December 2026 to help structure the portfolio, build the website template and draft text from my project files. I checked every number against my notebooks and reports and revised the wording. The AI tools used in each project are disclosed in the portfolio.
-
 ## References
 
 Course textbook: S. Russell and P. Norvig, *Artificial Intelligence: A Modern Approach*. Code examples use the [aima-python](https://github.com/aimacode/aima-python) repository. The full references for each project and essay are listed in the corresponding notebooks and essays.
