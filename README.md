@@ -20,9 +20,9 @@ The site is a single page with a navigation bar that stays at the top. It is org
 ### 2. Course outcomes
 | Course outcome | ABET | Evidence |
 | --- | --- | --- |
-| CO1 · AI Understanding and Application | SO1 | Robot path planning with polygonal obstacles (AIMA Problems 3.7 and 3.9): visibility-graph formulation and comparison of A\*, uniform-cost, breadth-first and depth-first search. Local Search (AIMA Exercise 4.4) as an additional topic |
-| CO2 · AI Application Design | SO2 | Monte Carlo agent for the card game Briscas: requirements, PEAS analysis, alternatives, a 360-game evaluation and trade-offs |
-| CO3 · Literature-Informed Learning | SO7 | Group essay and debate "Is Artificial Intelligence Real Intelligence — Made by Humans?" and my individual essay comparing generative AI with the printing press |
+| CO1 · AI Understanding and Application | SO1 | Programming Assignment Chapter 3 – Search: robot path planning with polygonal obstacles (AIMA Problems 3.7 and 3.9): visibility-graph formulation and comparison of A\*, uniform-cost, breadth-first and depth-first search. Local Search (AIMA Exercise 4.4) as an additional topic |
+| CO2 · AI Application Design | SO2 | Programming Assignment Chapter 5 – Adversarial AI in Games: a Monte Carlo agent for the card game Briscas, with requirements, PEAS analysis, alternatives, a 360-game evaluation and trade-offs |
+| CO3 · Literature-Informed Learning | SO7 | Group essay and debate "Is Artificial Intelligence Real Intelligence—Made by Humans?" and my individual essay comparing generative AI with the printing press |
 | CO4 · Technical Communication | SO3 | Formal technical report and video "Programming Assignment 1: Is Python Really Slow? It Depends!" |
 
 Each artifact includes the problem, approach, results, limitations, my individual contribution and a Gen AI disclosure.
@@ -42,7 +42,7 @@ The page links to the project videos (YouTube) and to view-only PDF versions of 
 ## Group work
 
 Most programming assignments and the debate were completed by Group A:
-Armando J Moreno Perez, Fabian S Rodriguez Ortega, Mitchell Romero Alvarez and Lorenzo A Torres Berrios.
+Armando J Moreno Perez, Fabian S Rodriguez Ortega, Mitchell Romero Alvarez and Lorenzo Torres Berrios.
 The portfolio states my individual contribution to each project.
 
 ## Website structure
@@ -96,6 +96,7 @@ To update the site, edit `index.html` and commit the change; GitHub Pages republ
 ## Gen AI disclosure
 
 Claude (Anthropic) was used in December 2026 to help structure the portfolio, build the website template and draft text from my project files. I checked every number against my notebooks and reports and revised the wording. The AI tools used in each project are disclosed in the portfolio.
+
 ## References
 
 Course textbook: S. Russell and P. Norvig, *Artificial Intelligence: A Modern Approach*. Code examples use the [aima-python](https://github.com/aimacode/aima-python) repository. The full references for each project and essay are listed in the corresponding notebooks and essays.
