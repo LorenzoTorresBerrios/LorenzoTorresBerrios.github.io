@@ -3,7 +3,7 @@
 **ICOM5015 Artificial Intelligence · University of Puerto Rico, Mayagüez · Fall 2026**
 Computer Engineering · Class of 2027
 
-**Live site:** https://[your-username].github.io
+**Live site:** https://LorenzoTorresBerrios.github.io
 
 This repository hosts my AI learning portfolio for ICOM5015. It presents selected coursework as evidence of what I learned this semester, organized around the course's four learning outcomes and their ABET Student Outcomes. It also reflects on how my understanding of AI and my use of generative AI changed during the course.
 
